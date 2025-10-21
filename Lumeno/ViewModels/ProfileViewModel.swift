@@ -56,29 +56,3 @@ class ProfileViewModel: ObservableObject {
         isLoading = false
     }
 }
-
-//@MainActor
-//class ProfileViewModel: ObservableObject {
-//    @Published var currentUser: User?
-//    @Published var isLoading = false
-//    @Published var errorMessage: String?
-//    
-//    private let userService: UserServiceProtocol
-//    
-//    init(userService: UserServiceProtocol = UserService()) {
-//        self.userService = userService
-//    }
-//    
-//    func loadCurrentUser() async {
-//        isLoading = true
-//        errorMessage = nil
-//        
-//        do {
-//            currentUser = try await userService.getCurrentUser()
-//        } catch {
-//            errorMessage = error.localizedDescription
-//        }
-//        
-//        isLoading = false
-//    }
-//}
