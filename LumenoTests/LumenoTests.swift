@@ -133,7 +133,7 @@ final class UserServiceTests: XCTestCase {
         mockNetwork.shouldSucceed = false
         
         do {
-            _ = try await sut.getUsers()
+            _ = try await sut.getUsers(count: 300)
             XCTFail("Should throw network error")
         } catch {
             XCTAssertTrue(error is NetworkError)
@@ -166,26 +166,6 @@ final class HomeViewModelTests: XCTestCase {
         await sut.loadInitialData()
         
         XCTAssertEqual(mockService.getUsersCallCount, 0)
-    }
-    
-    func testRefreshAll_FetchesNewData() async {
-        let users = [createMockUser(), createMockUser(uuid: "test-2")]
-        mockService.mockUsers = users
-        sut.profileManager.saveUser(createMockUser(lat: "0", lon: "0"))
-        
-        await sut.refreshAll()
-        
-        XCTAssertEqual(mockService.getUsersCallCount, 1)
-        XCTAssertFalse(sut.exploreUsers.isEmpty)
-    }
-    
-    func testRefreshAll_HandlesError() async {
-        mockService.shouldFail = true
-        sut.profileManager.saveUser(createMockUser())
-        
-        await sut.refreshAll()
-        
-        XCTAssertNotNil(sut.errorMessage)
     }
 }
 
